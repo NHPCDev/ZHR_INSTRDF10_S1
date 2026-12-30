@@ -1124,7 +1124,7 @@ sap.ui.define([
             var sUrl =
                 oModel.sServiceUrl +
                 "/AdobeFormXSet(Empno='" + encodeURIComponent(sEmpno) +
-                "',Sno='" + encodeURIComponent(sno) +
+                "',Sno='" + "" +
                 "',Formname='FormX'" +
                 ",Fromdt='" + encodeURIComponent(sFromdt) +
                 "',Todt='" + encodeURIComponent(sTodt) +
