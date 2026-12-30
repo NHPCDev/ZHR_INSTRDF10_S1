@@ -9,12 +9,14 @@ sap.ui.define([
     "com/nhpc/zhrinstrdf10s1/utils/messenger",
     "sap/ui/core/BusyIndicator",
     "sap/ui/core/format/NumberFormat",
-], (BaseController, Filter, FilterOperator, Spreadsheet, Fragment, ValueState, formatter, messenger, BusyIndicator, NumberFormat) => {
+    "sap/m/PDFViewer"
+], (BaseController, Filter, FilterOperator, Spreadsheet, Fragment, ValueState, formatter, messenger, BusyIndicator, NumberFormat,PDFViewer) => {
     "use strict";
 
     return BaseController.extend("com.nhpc.zhrinstrdf10s1.controller.Detail", {
         formatter: formatter,
         onInit() {
+            this._pdfViewer = new PDFViewer({ isTrustedSource: true });
             this.getRouter().getRoute("RouteDetail").attachPatternMatched(this._onRoutePatternMatched, this);
         },
 
@@ -1109,6 +1111,28 @@ sap.ui.define([
                     action: "manage"
                 }
             });
-        }
+        },
+        onPreviewPdf: function () {
+            var oViewModel = this.getModel("viewModel");
+            var oModel = this.getModel();
+
+            var sEmpno = oViewModel.getProperty("/formDetails/EmployeeId");
+            var sFromdt = oViewModel.getProperty("/formDetails/Fromdate");
+            var sTodt = oViewModel.getProperty("/formDetails/Todate");
+            var sno = oViewModel.getProperty("/sNo");
+
+            var sUrl =
+                oModel.sServiceUrl +
+                "/AdobeFormXSet(Empno='" + encodeURIComponent(sEmpno) +
+                "',Sno='" + encodeURIComponent(sno) +
+                "',Formname='FormX'" +
+                ",Fromdt='" + encodeURIComponent(sFromdt) +
+                "',Todt='" + encodeURIComponent(sTodt) +
+                "')/$value";
+
+            this._pdfViewer.setSource(sUrl);
+            this._pdfViewer.setTitle(this.getText("attachmentTitle"));
+            this._pdfViewer.open();
+        },
     });
 });
